@@ -17,9 +17,9 @@ private:
 
 public:	
 	Three();
-	Three(const size_t &n, unsigned char t = 0);
-	Three(const std::initializer_list<unsigned char> &t);
-	Three(const std::string &t);
+	Three(const size_t &size, unsigned char inp = 0);
+	Three(const std::initializer_list<unsigned char> &inp);
+	Three(const std::string &inp);
 	Three(const Three &other);
 	Three( Three &&other) noexcept;
 
