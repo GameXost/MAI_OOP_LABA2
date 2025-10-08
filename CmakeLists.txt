@@ -1,0 +1,9 @@
+add_library(laba2_lib src/three.cpp)
+
+add_executable(laba2_exe main.cpp)
+target_link_libraries(laba2_exe PRIVATE laba2_lib)
+
+add_executable(laba2_tests ./tests/tests_2.cpp)
+target_link_libraries(laba2_tests laba2_lib gtest_main)
+
+add_test(NAME laba2_tests COMMAND laba2_tests)
