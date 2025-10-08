@@ -26,8 +26,8 @@ public:
 	virtual ~Three() noexcept;
 
 
-	Three add(const Three &other) const;
-	Three subtract(const Three &other) const ;
+	Three plus(const Three &other) const;
+	Three minus(const Three &other) const ;
 	Three copy() const;
 
 	bool greaterThan(const Three &other) const;

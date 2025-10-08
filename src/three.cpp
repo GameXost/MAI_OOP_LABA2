@@ -79,7 +79,7 @@ Three::~Three() noexcept{
 }
 
 
-Three Three::add(const Three &other) const{
+Three Three::plus(const Three &other) const{
 	size_t maxSize = std::max(size, other.size);
 	Three result;
 	result.size = maxSize + 1;
@@ -100,7 +100,7 @@ Three Three::add(const Three &other) const{
 }
 
 
-Three Three::subtract(const Three &other) const{
+Three Three::minus(const Three &other) const{
 	if (lessThan(other)){
 		throw std::domain_error("negative number occures");
 	}

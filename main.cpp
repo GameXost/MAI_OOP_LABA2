@@ -31,10 +31,10 @@ int main(){
 
 	//operations
 
-	Three sum = b.add(c);
+	Three sum = b.plus(c);
 	sum.print();
 
-	Three diff = sum.subtract(c);
+	Three diff = sum.minus(c);
 	diff.print();
 
 	Three copySum = sum.copy();
@@ -56,7 +56,7 @@ int main(){
 	try {
 		Three smaller("10");
 		Three bigger("1111");
-		Three res = smaller.subtract(bigger);
+		Three res = smaller.minus(bigger);
 		res.print();
 	} catch (const std::exception &ex){
 		std::cerr << "exception " << ex.what() << std::endl;
