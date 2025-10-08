@@ -30,7 +30,6 @@ public:
 	Three subtract(const Three &other) const ;
 	Three copy() const;
 
-	//equals
 	bool greaterThan(const Three &other) const;
 	bool lessThan(const Three &other) const;
 	bool equal(const Three &other) const;
@@ -38,10 +37,5 @@ public:
 
 	void print() const;
 	size_t getSize() const;
-
-
-
 };
-
-
 #endif

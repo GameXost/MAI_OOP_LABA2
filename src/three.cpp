@@ -12,23 +12,23 @@ Three::Three() : digits(nullptr), size(0) {
 
 
 //с заполнением
-Three::Three(const size_t &n, unsigned char t) {
-	validate(t);
+Three::Three(const size_t &n, unsigned char inp) {
+	validate(inp);
 	this->size = n;
 	this->digits = new unsigned char[size];
 	for (size_t i = 0; i < n; i++){
-		this->digits[i] = t;
+		this->digits[i] = inp;
 	}
 	leadZeroDelete();
 }
 
 
 //из списка инициализации
-Three::Three(const std::initializer_list<unsigned char> &t){
-	size = t.size();
+Three::Three(const std::initializer_list<unsigned char> &inp){
+	size = inp.size();
 	digits = new unsigned char[size];
 	size_t i = 0;
-	for (auto digit : t){
+	for (auto digit : inp){
 		validate(digit);
 		digits[i++] = digit;
 	}
@@ -38,15 +38,15 @@ Three::Three(const std::initializer_list<unsigned char> &t){
 
 
 //из строки
-Three::Three(const std::string &t){
-	size = t.size();
+Three::Three(const std::string &inp){
+	size = inp.size();
 	digits = new unsigned char[size];
 	for(size_t i = 0; i < size; i++){
-		if (t[size - i - 1] < '0' || t[size - i - 1] > '2'){
+		if (inp[size - i - 1] < '0' || inp[size - i - 1] > '2'){
 			clear();
 			throw std::invalid_argument("string constists not only of 3 base integers");
 		}
-		digits[i] = t[size - i - 1] - '0';
+		digits[i] = inp[size - i - 1] - '0';
 	}
 	leadZeroDelete();
 
