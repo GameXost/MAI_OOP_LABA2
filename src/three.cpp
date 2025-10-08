@@ -15,9 +15,9 @@ Three::Three() : digits(nullptr), size(0) {
 Three::Three(const size_t &size, unsigned char inp) {
 	validate(inp);
 	this->size = size;
-	this->digits = new unsigned char[size];
+	digits = new unsigned char[size];
 	for (size_t i = 0; i < size; i++){
-		this->digits[i] = inp;
+		digits[i] = inp;
 	}
 	leadZeroDelete();
 }
