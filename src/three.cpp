@@ -4,9 +4,13 @@
 #include <ostream>
 #include <stdexcept>
 
+
+
 //дефолтный
 Three::Three() : digits(nullptr), size(0) {
 }
+
+
 //с заполнением
 Three::Three(const size_t &n, unsigned char t) {
 	validate(t);
@@ -17,6 +21,8 @@ Three::Three(const size_t &n, unsigned char t) {
 	}
 	leadZeroDelete();
 }
+
+
 //из списка инициализации
 Three::Three(const std::initializer_list<unsigned char> &t){
 	size = t.size();
@@ -29,6 +35,8 @@ Three::Three(const std::initializer_list<unsigned char> &t){
 	leadZeroDelete();
 
 }
+
+
 //из строки
 Three::Three(const std::string &t){
 	size = t.size();
@@ -44,6 +52,8 @@ Three::Three(const std::string &t){
 
 
 }
+
+
 //копирующий 
 Three::Three(const Three &other){
 	size = other.size;
@@ -53,6 +63,8 @@ Three::Three(const Three &other){
 	}
 
 }
+
+
 //перемещающий
 Three::Three(Three &&other) noexcept{
 	size = other.size;
@@ -61,10 +73,11 @@ Three::Three(Three &&other) noexcept{
 	other.size = 0;
 }
 
-//деструкт
+
 Three::~Three() noexcept{
 	clear();
 }
+
 
 Three Three::add(const Three &other) const{
 	size_t maxSize = std::max(size, other.size);
@@ -85,6 +98,7 @@ Three Three::add(const Three &other) const{
 	result.leadZeroDelete();
 	return result;
 }
+
 
 Three Three::subtract(const Three &other) const{
 	if (lessThan(other)){
@@ -110,17 +124,10 @@ Three Three::subtract(const Three &other) const{
 	return result;
 }
 
+
 Three Three::copy() const {
 	return Three(*this);
 }
-
-// Three Three::addAssign(const Three &other) const {
-// 	return add(other);
-// }
-
-// Three Three::subtractAssign(const Three &other) const{
-// 	return subtract(other);
-// }
 
 
 bool Three::greaterThan(const Three &other) const {
@@ -135,6 +142,7 @@ bool Three::greaterThan(const Three &other) const {
 	return false;
 }
 
+
 bool Three::lessThan(const Three &other) const {
 	if (size != other.size){
 		return size < other.size;
@@ -146,6 +154,7 @@ bool Three::lessThan(const Three &other) const {
 	}
 	return false;
 }
+
 
 bool Three::equal(const Three &other) const {
 	if (size != other.size) {
@@ -171,9 +180,11 @@ void Three::print() const {
 	std::cout<<std::endl;
 }
 
+
 size_t Three::getSize() const {
 	return size;
 }
+
 
 void Three::validate(unsigned char digit) {
 	if (digit > 2) {

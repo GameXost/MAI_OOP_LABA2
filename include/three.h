@@ -7,6 +7,14 @@
 
 
 class Three {
+private:
+	unsigned char *digits;
+	size_t size;
+
+	static void validate(unsigned char digit);
+	void clear() noexcept;
+	void leadZeroDelete() noexcept;
+
 public:	
 	Three();
 	Three(const size_t &n, unsigned char t = 0);
@@ -22,11 +30,6 @@ public:
 	Three subtract(const Three &other) const ;
 	Three copy() const;
 
-	//ariphmetic
-	// Three addAssign(const Three &other) const;
-	// Three subtractAssign(const Three &other) const;
-
-
 	//equals
 	bool greaterThan(const Three &other) const;
 	bool lessThan(const Three &other) const;
@@ -37,13 +40,6 @@ public:
 	size_t getSize() const;
 
 
-private:
-	unsigned char *digits;
-	size_t size;
-
-	static void validate(unsigned char digit);
-	void clear() noexcept;
-	void leadZeroDelete() noexcept;
 
 };
 
